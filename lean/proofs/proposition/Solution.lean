@@ -11,10 +11,10 @@ private theorem cube_assembled_sum_eq {P A : Type} [Fintype P] [DecidableEq P]
   classical
   unfold cubeAssembledSum ThawinrakCycles.assembledSum
   apply Finset.sum_congr
-  · exact Finset.ext fun _ => iff_of_true Finset.mem_univ Finset.mem_univ
+  · exact Finset.ext fun _ => by simp only [Finset.mem_univ]
   · intro a ha
     apply Finset.sum_congr
-    · exact Finset.ext fun _ => iff_of_true Finset.mem_univ Finset.mem_univ
+    · exact Finset.ext fun _ => by simp only [Finset.mem_univ]
     · intro σ hσ
       apply Finset.prod_congr rfl
       intro l hl
