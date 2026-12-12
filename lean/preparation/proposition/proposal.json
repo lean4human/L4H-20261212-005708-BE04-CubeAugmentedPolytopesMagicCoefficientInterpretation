@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be any finite bipartite graph with $m$ left vertices and $n$ right vertices, and let $y=(y_1,\\ldots,y_m)\\in\\mathbb{Z}_{\\ge 0}^{m}$. Put $Q=P_G(y)+[0,1]^n$. Its Ehrhart polynomial has the magic expansion",
+      "id": "weighted-cube-polytope",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ) (G : Fin m → Finset (Fin n)) (v : Fin m → ℕ),\n    let Q := cubeAugmentedPolytope G v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $[d]=\\{1,\\ldots,d\\}$ and let $I_a\\subseteq[n]$ be the neighborhood of left vertex $a\\in[m]$. For the coordinate unit vectors $e_j$, put $\\Delta_I^0=\\operatorname{conv}(\\{0\\}\\cup\\{e_j:j\\in I\\})$ and $P_G(y)=\\sum_{a\\in[m]}y_a\\Delta_{I_a}^0$, with Minkowski addition. The unit weight case is the paper's $P_G$. Repeating each left vertex $a$ exactly $y_a$ times gives the same polytope in that unit weight notation. The cube makes $Q$ full dimensional, and $\\operatorname{Ehr}(Q,t)=|tQ\\cap\\mathbb{Z}^n|$ for every nonnegative integer $t$.",
+      "id": "coordinate-simplex-and-dilate-count",
+      "lean_fragment": "abbrev cubeCoordinateSimplex {n : ℕ} (I : Finset (Fin n)) : Set (Fin n → ℝ) :=\n  convexHull ℝ (insert 0 ((fun j => Pi.single j (1 : ℝ)) '' (I : Set (Fin n))))\n\nnoncomputable abbrev cubeAugmentedPolytope {m n : ℕ}\n    (G : Fin m → Finset (Fin n)) (v : Fin m → ℕ) : Set (Fin n → ℝ) :=\n  (∑ a, (v a : ℝ) • cubeCoordinateSimplex (G a)) + Set.Icc 0 1\n\nabbrev cubeCountsDilates {n : ℕ} (Q : Set (Fin n → ℝ)) (E : ℚ[X]) : Prop :=\n  ∀ t : ℕ, E.eval (t : ℚ) =\n    (Nat.card {z : Fin n → ℤ // (fun j => (z j : ℝ)) ∈ (t : ℝ) • Q} : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be any finite bipartite graph with $m$ left vertices and $n$ right vertices, and let $y=(y_1,\\ldots,y_m)\\in\\mathbb{Z}_{\\ge 0}^{m}$. Put $Q=P_G(y)+[0,1]^n$. Its Ehrhart polynomial has the magic expansion\n\n$$\\operatorname{Ehr}(Q,t)=\\sum_{i=0}^{n}c_i\\,t^i(1+t)^{n-i}.$$",
+      "id": "magic-basis-and-existence",
+      "lean_fragment": "    (∃ E p : ℚ[X], cubeCountsDilates Q E ∧ p.natDegree ≤ n ∧\n      E = cubeMagicExpansion n p) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose nonnegative integer demands $k_a$ such that $\\sum_{a\\in B}k_a\\le\\left|\\bigcup_{a\\in B}I_a\\right|$ for every $B\\subseteq[m]$.",
+      "id": "feasible-demands",
+      "lean_fragment": "  ∑ H : Finset R,\n    ∑ k : (cubeInside H ⊕ A → Fin (Fintype.card (cubeOutside H) + 1)),\n      if (∀ J : Finset (cubeInside H ⊕ A), (∑ j ∈ J, (k j : ℕ)) ≤\n          (J.biUnion (cubeResidual G H)).card) ∧\n          (∀ x : cubeInside H, 0 < (k (.inl x) : ℕ)) then\n        cubeAssembledSum (fun i => (k (.inl i) : ℕ) - 1)\n          (fun a => (k (.inr a) : ℕ)) v\n          (Fintype.card R - ((∑ i : cubeInside H, ((k (.inl i) : ℕ) + 1)) +\n            ∑ a : A, (k (.inr a) : ℕ))) (Fintype.card R)\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Partition $n$ distinct labels into a named block of size $k_a$ for each left vertex and one block for the remaining labels. Choose a permutation in every block.",
+      "id": "labeled-blocks-and-permutations",
+      "lean_fragment": "abbrev cubeAssignments {L : Type} (s : L → ℕ) (n : ℕ) :=\n  {a : Fin n → L // ∀ l, Nat.card {x : Fin n // a x = l} = s l}\n\nnoncomputable instance cubeAssignmentsFintype {L : Type} [Fintype L]\n    (s : L → ℕ) (n : ℕ) : Fintype (cubeAssignments s n) := by\n  classical\n  exact Subtype.fintype _\n\nnoncomputable abbrev cubeAssembledSum {P A : Type} [Fintype P] [DecidableEq P]\n    [Fintype A] [DecidableEq A] (r : P → ℕ) (k v : A → ℕ) (ell n : ℕ) : ℚ[X] :=\n  ∑ _a : cubeAssignments (cubeBlockSize r k ell) n,\n    ∑ σ : ∀ l, cubeBlockPerm r k ell l, ∏ l, cubeBlockWeight r k v ell l (σ l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the block of $a$, each cycle of length $s$ independently receives one of $y_a$ colors and a mark in $\\{1,\\ldots,s\\}$. Fixed points are cycles of length one. The remaining block contributes zero and carries no decorations. The statistic is the sum of the marks.",
+      "id": "cycle-decorations-and-statistic",
+      "lean_fragment": "noncomputable abbrev cubeBlockWeight {P A : Type} (r : P → ℕ) (k v : A → ℕ) (ell : ℕ) :\n    (l : cubeBlockLabel P A) → cubeBlockPerm r k ell l → ℚ[X]\n  | none, _ => 1\n  | some (.inl _), σ =>\n      X * (((σ.val.partition.parts).erase 2).map\n        (fun s => ∑ j ∈ range (s + 1), (X : ℚ[X]) ^ j)).prod\n  | some (.inr a), σ =>\n      (σ.partition.parts.map\n        (fun s => C (v a : ℚ) * ∑ j ∈ range s, X ^ (j + 1))).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a direct, natural combinatorial interpretation of $n!c_i$ for every $0\\le i\\le n$, by specifying finite objects from the graph and its weights and a statistic whose value-$i$ fiber has size $n!c_i$.",
+      "id": "factorial-scaled-coefficient",
+      "lean_fragment": "    ∀ E p : ℚ[X], cubeCountsDilates Q E → p.natDegree ≤ n →\n      E = cubeMagicExpansion n p →\n      ∀ i : ℕ, (n.factorial : ℚ) * p.coeff i = (cubeDecorationSum G v).coeff i",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5c39f658c15713fa5e4ecf04bf9043fe0a9515de",
+  "reading": {
+    "en": {
+      "contribution": "Partition coordinate labels into blocks of sizes constrained by the graph neighborhoods. Permute every block and assign each cycle in a graph vertex block a color and a positive mark. The total of the marks gives a statistic whose fibers count the scaled coefficients.",
+      "credit": "Warut Thawinrak posed Problem Six dot Four, proved magic positivity in Corollary One dot Three, and supplied the magic generating polynomial in Remark Five dot Three. Trureturing supplied and formalized the decorated permutation interpretation for the unit cube case.",
+      "motivation": "Warut Thawinrak asks for a direct combinatorial interpretation of the factorial-scaled magic coefficients. The unit cube case extends the question to arbitrary finite bipartite graphs with nonnegative integer weights on their left vertices.",
+      "statement": "Let $G$ be any finite bipartite graph with $m$ left vertices and $n$ right vertices, and let $y=(y_1,\\ldots,y_m)\\in\\mathbb{Z}_{\\ge 0}^{m}$. Put $Q=P_G(y)+[0,1]^n$. Its Ehrhart polynomial has the magic expansion\n\n$$\\operatorname{Ehr}(Q,t)=\\sum_{i=0}^{n}c_i\\,t^i(1+t)^{n-i}.$$\n\nGive a direct, natural combinatorial interpretation of $n!c_i$ for every $0\\le i\\le n$, by specifying finite objects from the graph and its weights and a statistic whose value-$i$ fiber has size $n!c_i$.",
+      "title": "Combinatorial interpretation of magic coefficients for sums augmented by a unit cube"
+    },
+    "zh": {
+      "contribution": "依据图的邻域限制各块的大小，将坐标标号分块并在每块中取置换。给左顶点对应块中的每个循环加上颜色和正整数标记。标记总和相同的对象数等于对应的阶乘缩放系数。",
+      "credit": "Warut Thawinrak 提出问题六点四，在推论一点三证明魔法正性，并在注记五点三给出魔法生成多项式。Trureturing 给出并形式化了单位立方体增广情形的带装饰置换解释。",
+      "motivation": "Warut Thawinrak 要求直接解释魔法系数乘以维数阶乘后所计数的对象。单位立方体增广子问把这一要求推广到任意有限二部图及其左顶点上的非负整数权重。",
+      "statement": "设 $G$ 是任意有限二部图，有 $m$ 个左顶点和 $n$ 个右顶点。取任意$y=(y_1,\\ldots,y_m)\\in\\mathbb{Z}_{\\ge 0}^{m}$，令 $Q=P_G(y)+[0,1]^n$。其 Ehrhart 多项式的魔法基展开为\n\n$$\\operatorname{Ehr}(Q,t)=\\sum_{i=0}^{n}c_i\\,t^i(1+t)^{n-i}.$$\n\n对所有 $0\\le i\\le n$，给出 $n!c_i$ 的直接、自然的组合解释。请根据图及其权重给出有限组合对象和一个统计量，使统计量取值为 $i$ 的对象恰有 $n!c_i$ 个。",
+      "title": "单位立方体增广和的魔法系数的组合解释"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-005708-BE04-CubeAugmentedPolytopesMagicCoefficientInterpretation",
+  "review_scope": {
+    "boundary_cases": "Zero vertex counts, empty or repeated neighborhoods and zero weights are permitted. In dimension zero each dilation has one lattice point. At every dimension the statistic is at most the number of right vertices, and indices beyond this bound give zero on both sides.",
+    "correspondence": {
+      "conclusion": "The target requires a rational polynomial counting lattice points at every nonnegative integral dilation and its degree-bounded magic expansion. For every such expansion, its factorial-scaled coefficients equal the generating polynomial coefficients of the stated statistic.",
+      "correspondence": "The demands satisfy the graph neighborhood inequalities. The block assignment and cycle weights enumerate labeled decorated permutations and the exponent records their total mark. Each selected principal cube row has an empty residual neighborhood, forcing empty principal support.",
+      "definitions": "The paper defines zero-augmented coordinate simplices on page two, the magic basis on page four, and the left neighborhoods, weighted Minkowski sum and draconian demands on page five. The target uses the coordinatewise closed unit cube.",
+      "hypotheses": "Any finite bipartite graph is represented by its left neighborhoods. Each left vertex has a nonnegative integral weight. Cloning a left vertex by its weight recovers the unweighted notation of the problem for the same polytope.",
+      "reviewer": "site-review-UUv6_fqXRERUQSL03I_Un_tAWuVysOLXAZDeR4kbJb4",
+      "scope": "The target covers the cube-augmented family expressly named on page twenty-five. The same question also asks for the preorder polytope case and for the general preorder-filter extension.",
+      "source_statement": "The last clause of Problem Six dot Four on printed page twenty-five explicitly asks to extend the interpretation of every factorial-scaled magic coefficient to cube-augmented polytopes."
+    },
+    "dependencies": "The source correspondence uses the Ehrhart definition, the magic basis, the neighborhood and simplex definitions, and the cube-augmented formula. The later proof uses the third branch of the fixed Trureturing theorem and its coefficient-to-fiber identity.",
+    "domains": "The two vertex counts, the weights, the dilation and the coefficient index are natural numbers. Points have real coordinates and lattice vectors have integer coordinates. Both polynomials have rational coefficients.",
+    "nonvacuity": "The target requires existence of a counting polynomial and a normalized basis expansion. Zero demands always satisfy the neighborhood inequalities and allow a permutation of the entire remaining block.",
+    "preparer": "site-publication-5c39f658c15713fa5e4ecf04bf9043fe0a9515de",
+    "reviewer": "site-review-UUv6_fqXRERUQSL03I_Un_tAWuVysOLXAZDeR4kbJb4",
+    "source_sha256": "22a1fcde8f5c52e3675f130870563016fa81787f270d5e6a735982e2f2a1493a",
+    "target_digest": "cb848668d961a0b0e8f840e75fd179a59fb65dcda5a999954a4b3a5763c4ac59"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Warut Thawinrak"
+    ],
+    "locator": "Section Six, Problem Six dot Four, the cube augmentation clause on page twenty-five. 第六节，问题六点四中关于立方体增广的分句，第二十五页。",
+    "path": "README.md",
+    "prior_credit": "Warut Thawinrak posed the cube augmentation question and proved positivity in Corollary One dot Three. His Remark Five dot Three gives a generating polynomial for this family. Trureturing supplies the decorated permutation interpretation and its proof in the cube branch of its registered theorem on Problem Six dot Four. Warut Thawinrak 提出立方体增广子问，并在推论一点三证明正性，在注记五点三给出生成多项式。Trureturing 在其问题六点四的登记定理中给出立方体增广分支的带装饰置换解释及证明。",
+    "revision": "5c39f658c15713fa5e4ecf04bf9043fe0a9515de",
+    "sha256": "22a1fcde8f5c52e3675f130870563016fa81787f270d5e6a735982e2f2a1493a"
+  },
+  "source_digest": "22a1fcde8f5c52e3675f130870563016fa81787f270d5e6a735982e2f2a1493a",
+  "sources": {
+    "README.md": {
+      "sha256": "22a1fcde8f5c52e3675f130870563016fa81787f270d5e6a735982e2f2a1493a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset Polynomial Equiv Equiv.Perm\nopen scoped BigOperators Pointwise\n\nabbrev cubeCoordinateSimplex {n : ℕ} (I : Finset (Fin n)) : Set (Fin n → ℝ) :=\n  convexHull ℝ (insert 0 ((fun j => Pi.single j (1 : ℝ)) '' (I : Set (Fin n))))\n\nnoncomputable abbrev cubeAugmentedPolytope {m n : ℕ}\n    (G : Fin m → Finset (Fin n)) (v : Fin m → ℕ) : Set (Fin n → ℝ) :=\n  (∑ a, (v a : ℝ) • cubeCoordinateSimplex (G a)) + Set.Icc 0 1\n\nabbrev cubeCountsDilates {n : ℕ} (Q : Set (Fin n → ℝ)) (E : ℚ[X]) : Prop :=\n  ∀ t : ℕ, E.eval (t : ℚ) =\n    (Nat.card {z : Fin n → ℤ // (fun j => (z j : ℝ)) ∈ (t : ℝ) • Q} : ℚ)\n\nnoncomputable abbrev cubeMagicExpansion (n : ℕ) (p : ℚ[X]) : ℚ[X] :=\n  ∑ i ∈ range (n + 1), C (p.coeff i) * X ^ i * (1 + X) ^ (n - i)\n\nabbrev cubeBlockLabel (P A : Type) := Option (P ⊕ A)\n\nabbrev cubeBlockSize {P A : Type} (r : P → ℕ) (k : A → ℕ) (ell : ℕ) :\n    cubeBlockLabel P A → ℕ\n  | none => ell\n  | some (.inl x) => r x + 2\n  | some (.inr j) => k j\n\nabbrev cubeBlockPerm {P A : Type} (r : P → ℕ) (k : A → ℕ) (ell : ℕ) :\n    cubeBlockLabel P A → Type\n  | none => Perm (Fin ell)\n  | some (.inl x) =>\n      {σ : Perm (Fin (r x + 2)) // σ 0 ≠ 0 ∧ σ (σ 0) = 0}\n  | some (.inr j) => Perm (Fin (k j))\n\nnoncomputable instance cubeBlockPermFintype {P A : Type} (r : P → ℕ) (k : A → ℕ)\n    (ell : ℕ) (l : cubeBlockLabel P A) : Fintype (cubeBlockPerm r k ell l) := by\n  classical\n  rcases l with _ | (_ | _) <;> unfold cubeBlockPerm\n  · infer_instance\n  · exact Subtype.fintype _\n  · infer_instance\n\nnoncomputable abbrev cubeBlockWeight {P A : Type} (r : P → ℕ) (k v : A → ℕ) (ell : ℕ) :\n    (l : cubeBlockLabel P A) → cubeBlockPerm r k ell l → ℚ[X]\n  | none, _ => 1\n  | some (.inl _), σ =>\n      X * (((σ.val.partition.parts).erase 2).map\n        (fun s => ∑ j ∈ range (s + 1), (X : ℚ[X]) ^ j)).prod\n  | some (.inr a), σ =>\n      (σ.partition.parts.map\n        (fun s => C (v a : ℚ) * ∑ j ∈ range s, X ^ (j + 1))).prod\n\nabbrev cubeAssignments {L : Type} (s : L → ℕ) (n : ℕ) :=\n  {a : Fin n → L // ∀ l, Nat.card {x : Fin n // a x = l} = s l}\n\nnoncomputable instance cubeAssignmentsFintype {L : Type} [Fintype L]\n    (s : L → ℕ) (n : ℕ) : Fintype (cubeAssignments s n) := by\n  classical\n  exact Subtype.fintype _\n\nnoncomputable abbrev cubeAssembledSum {P A : Type} [Fintype P] [DecidableEq P]\n    [Fintype A] [DecidableEq A] (r : P → ℕ) (k v : A → ℕ) (ell n : ℕ) : ℚ[X] :=\n  ∑ _a : cubeAssignments (cubeBlockSize r k ell) n,\n    ∑ σ : ∀ l, cubeBlockPerm r k ell l, ∏ l, cubeBlockWeight r k v ell l (σ l)\n\nabbrev cubeInside {R : Type} (H : Finset R) := {i : R // i ∈ H}\nabbrev cubeOutside {R : Type} (H : Finset R) := {i : R // i ∉ H}\n\nabbrev cubeResidual {R A : Type} [DecidableEq R] (G : A → Finset R) (H : Finset R) :\n    cubeInside H ⊕ A → Finset (cubeOutside H) :=\n  fun l => ((Sum.elim singleton G) (Sum.map Subtype.val id l)).subtype (· ∉ H)\n\nopen Classical in\nnoncomputable abbrev cubeDecorationSum {R A : Type}\n    [Fintype R] [Fintype A] [DecidableEq R] [DecidableEq A]\n    (G : A → Finset R) (v : A → ℕ) : ℚ[X] :=\n  ∑ H : Finset R,\n    ∑ k : (cubeInside H ⊕ A → Fin (Fintype.card (cubeOutside H) + 1)),\n      if (∀ J : Finset (cubeInside H ⊕ A), (∑ j ∈ J, (k j : ℕ)) ≤\n          (J.biUnion (cubeResidual G H)).card) ∧\n          (∀ x : cubeInside H, 0 < (k (.inl x) : ℕ)) then\n        cubeAssembledSum (fun i => (k (.inl i) : ℕ) - 1)\n          (fun a => (k (.inr a) : ℕ)) v\n          (Fintype.card R - ((∑ i : cubeInside H, ((k (.inl i) : ℕ) + 1)) +\n            ∑ a : A, (k (.inr a) : ℕ))) (Fintype.card R)\n      else 0\n\n/-- A finite permutation model for the factorial-scaled magic coefficients.\nSingleton cube rows have empty residual neighborhoods when active, so only\nthe empty principal support contributes. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ) (G : Fin m → Finset (Fin n)) (v : Fin m → ℕ),\n    let Q := cubeAugmentedPolytope G v\n    (∃ E p : ℚ[X], cubeCountsDilates Q E ∧ p.natDegree ≤ n ∧\n      E = cubeMagicExpansion n p) ∧\n    ∀ E p : ℚ[X], cubeCountsDilates Q E → p.natDegree ≤ n →\n      E = cubeMagicExpansion n p →\n      ∀ i : ℕ, (n.factorial : ℚ) * p.coeff i = (cubeDecorationSum G v).coeff i\n",
+    "state": "preparing",
+    "target_digest": "cb848668d961a0b0e8f840e75fd179a59fb65dcda5a999954a4b3a5763c4ac59"
+  },
+  "target_id": "proposition"
+}

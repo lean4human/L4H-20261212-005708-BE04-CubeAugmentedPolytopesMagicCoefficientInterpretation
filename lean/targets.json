@@ -24,6 +24,30 @@
           "value": "该统计量根据二部图左顶点的邻域与权重，直接计数经阶乘缩放的魔法系数。统一的规则适用于所有维数和全部系数指标。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero vertex counts, empty or repeated neighborhoods and zero weights are permitted. In dimension zero each dilation has one lattice point. At every dimension the statistic is at most the number of right vertices, and indices beyond this bound give zero on both sides.",
+        "correspondence": {
+          "conclusion": "The target requires a rational polynomial counting lattice points at every nonnegative integral dilation and its degree-bounded magic expansion. For every such expansion, its factorial-scaled coefficients equal the generating polynomial coefficients of the stated statistic.",
+          "correspondence": "The demands satisfy the graph neighborhood inequalities. The block assignment and cycle weights enumerate labeled decorated permutations and the exponent records their total mark. Each selected principal cube row has an empty residual neighborhood, forcing empty principal support.",
+          "definitions": "The paper defines zero-augmented coordinate simplices on page two, the magic basis on page four, and the left neighborhoods, weighted Minkowski sum and draconian demands on page five. The target uses the coordinatewise closed unit cube.",
+          "hypotheses": "Any finite bipartite graph is represented by its left neighborhoods. Each left vertex has a nonnegative integral weight. Cloning a left vertex by its weight recovers the unweighted notation of the problem for the same polytope.",
+          "reviewer": "site-review-UUv6_fqXRERUQSL03I_Un_tAWuVysOLXAZDeR4kbJb4",
+          "scope": "The target covers the cube-augmented family expressly named on page twenty-five. The same question also asks for the preorder polytope case and for the general preorder-filter extension.",
+          "source_statement": "The last clause of Problem Six dot Four on printed page twenty-five explicitly asks to extend the interpretation of every factorial-scaled magic coefficient to cube-augmented polytopes."
+        },
+        "dependencies": "The source correspondence uses the Ehrhart definition, the magic basis, the neighborhood and simplex definitions, and the cube-augmented formula. The later proof uses the third branch of the fixed Trureturing theorem and its coefficient-to-fiber identity.",
+        "domains": "The two vertex counts, the weights, the dilation and the coefficient index are natural numbers. Points have real coordinates and lattice vectors have integer coordinates. Both polynomials have rational coefficients.",
+        "evidence": {
+          "audit_sha256": "42d59d005766a8b4c2be353f56afb01691258507438e6cdd02b42de8878528b7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "23072504bb7b6ab9026975300284c7b4e63079b52f1a2b2580b26aaaa934b1a6"
+        },
+        "nonvacuity": "The target requires existence of a counting polynomial and a normalized basis expansion. Zero demands always satisfy the neighborhood inequalities and allow a permutation of the entire remaining block.",
+        "preparer": "site-publication-5c39f658c15713fa5e4ecf04bf9043fe0a9515de",
+        "reviewer": "site-review-UUv6_fqXRERUQSL03I_Un_tAWuVysOLXAZDeR4kbJb4",
+        "source_sha256": "22a1fcde8f5c52e3675f130870563016fa81787f270d5e6a735982e2f2a1493a",
+        "target_digest": "cb848668d961a0b0e8f840e75fd179a59fb65dcda5a999954a4b3a5763c4ac59"
+      },
       "source": {
         "authors": [
           "Warut Thawinrak"
@@ -34,7 +58,7 @@
         "revision": "5c39f658c15713fa5e4ecf04bf9043fe0a9515de",
         "sha256": "22a1fcde8f5c52e3675f130870563016fa81787f270d5e6a735982e2f2a1493a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cb848668d961a0b0e8f840e75fd179a59fb65dcda5a999954a4b3a5763c4ac59"
     }
   }
