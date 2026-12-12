@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty left part gives the cube. Empty and repeated neighborhoods are allowed and each left label carries its own weight.",
+      "clause": "weighted-cube-polytope",
+      "conclusion": "Both branches of the Lean obligation concern the same cube-augmented weighted Minkowski sum as the manuscript.",
+      "definitions": "Lean represents both vertex parts by finite index types and uses a weighted set sum plus the coordinatewise closed cube.",
+      "dependencies": "Page two defines the simplexes, and page five defines their graph sum. Corollary One dot Three uses the cube with nonnegative integral weights.",
+      "hypotheses": "The weights are nonnegative integers. Every weighted simplex contains the origin, so their sum with the cube has full ambient dimension.",
+      "nonvacuity": "The cube contains the origin and all coordinate unit vectors, giving full dimension in every natural dimension.",
+      "quantifiers": "The two natural vertex counts are arbitrary, as are the left neighborhoods and the weight function.",
+      "scope_and_credit": "Thawinrak names the cube family on page twenty-five. Cloning each left vertex by its weight recovers the original unit weight notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero dilation there is one lattice point. An empty neighborhood contributes the singleton consisting of the origin.",
+      "clause": "coordinate-simplex-and-dilate-count",
+      "conclusion": "The evaluation of the counting polynomial equals the number of integer coordinate vectors in the actual set dilation.",
+      "definitions": "The simplex is the convex hull of the origin and the coordinate vectors indexed by the neighborhood. The dilate uses real scalar multiplication.",
+      "dependencies": "Page one gives the Ehrhart definition, page two gives the simplex, and Equations Nine and Ten give the graph neighborhoods and sums.",
+      "hypotheses": "Integral vertices and integral weights give a bounded lattice polytope, so every dilation has finitely many lattice points.",
+      "nonvacuity": "The origin lies in every nonnegative integral dilation and boundedness makes the cardinality a genuine finite count.",
+      "quantifiers": "Every natural dilation is tested and each integer coordinate vector with real image in the dilate contributes once.",
+      "scope_and_credit": "The geometric definitions are those of Thawinrak. Trureturing uses the same simplex, cube and lattice point count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero the basis consists of the constant one. Both endpoints of the source index range are included.",
+      "clause": "magic-basis-and-existence",
+      "conclusion": "The existence conjunct produces a counting polynomial whose magic basis expansion uses the coefficients of the normalized polynomial.",
+      "definitions": "The ordinary coefficients of the normalized polynomial supply the magic basis coefficients. The sum includes zero and the full dimension.",
+      "dependencies": "Equations Seven and Eight define the basis and the magic generating polynomial. The original Ehrhart definition specifies all the evaluations.",
+      "hypotheses": "The counting condition holds at all natural inputs. The degree bound normalizes the coefficient polynomial and full dimension sets the basis exponent.",
+      "nonvacuity": "Existence is explicit. Infinitely many evaluations fix the counting polynomial and distinct lowest powers of the basis terms fix the coefficients.",
+      "quantifiers": "For every graph and weight vector the target requires the existence of two rational polynomials, one for the count and one for its magic coefficients.",
+      "scope_and_credit": "The basis is Thawinrak’s setup for Problem Six dot Four. The fixed Trureturing cube branch proves the required existence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset gives the zero inequality. Empty neighborhoods force zero demand and the full subset bounds total demand by the dimension.",
+      "clause": "feasible-demands",
+      "conclusion": "Only the empty principal support contributes. Its admissible demand vectors are exactly the graph demand vectors in both language versions.",
+      "definitions": "A selected principal cube row has only its own coordinate as a neighbor. Removing the support leaves this row with empty residual neighborhood.",
+      "dependencies": "Definition Two dot Three supplies the demand inequalities. Remark Five dot Three indexes the cube formula by these demands.",
+      "hypotheses": "Selected principal demands must be positive, so the inequality on the singleton of a selected label rules it out.",
+      "nonvacuity": "The empty principal support with zero demands is always admissible. The full subset bound puts every feasible demand in the finite grid.",
+      "quantifiers": "The target sums over each support and over every bounded demand vector, testing the neighborhood inequality for every subset of labels.",
+      "scope_and_credit": "Thawinrak defines the demands and gives the analytic cube formula. Trureturing uses the demands in its finite permutation model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A block of size zero has the unique empty permutation. Equal neighborhoods leave their left block labels distinct.",
+      "clause": "labeled-blocks-and-permutations",
+      "conclusion": "The sums count labeled partitions with one permutation per block, including each distinct permutation of the remaining labels.",
+      "definitions": "An assignment is a map to block labels with specified fiber sizes. At empty principal support the labels are the left vertices and a remaining block.",
+      "dependencies": "The demand bound gives the size constraint. The registered Trureturing sum uses the same assignment subtype and permutation indexing.",
+      "hypotheses": "The total demand bound gives the remaining block size. The ordered enumeration of each block identifies it with its finite index type.",
+      "nonvacuity": "The required block sizes sum to the dimension, allowing assignments for every feasible demand. Each block admits an identity permutation.",
+      "quantifiers": "For every admissible demand the sum runs over all assignments of coordinate labels and one permutation for each block.",
+      "scope_and_credit": "The labeled blocks supply the combinatorial interpretation requested by Thawinrak. The construction is credited to Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A fixed point allows mark one. A nonempty graph block with zero weight has no decorations, and an empty graph block has factor one.",
+      "clause": "cycle-decorations-and-statistic",
+      "conclusion": "Multiplying the cycle factors adds mark exponents. The resulting coefficient counts objects with the corresponding total mark.",
+      "definitions": "The cycle partition includes fixed points. For a cycle of positive size the weight has one term per mark, scaled by the number of colors.",
+      "dependencies": "Lemma Five dot Two gives the positive range of cycle exponents. The fixed coefficient-to-fiber theorem handles the assembled sum.",
+      "hypotheses": "The left weight is the number of color choices, and a mark ranges from one through the cycle length. The remaining block has constant weight one.",
+      "nonvacuity": "Each remaining-block permutation contributes one constant monomial. A positive weight allows a color for every cycle of its block.",
+      "quantifiers": "Each cycle in each graph block receives its own independent choice of color and mark.",
+      "scope_and_credit": "The analytic series is Thawinrak’s. The decorated permutation model and the proof of its coefficient identity are credited to Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Beyond the dimension both coefficients vanish. The zero index is realized by all-zero demands and each permutation of the remaining block.",
+      "clause": "factorial-scaled-coefficient",
+      "conclusion": "The equality identifies the size of the statistic fiber with the factorial-scaled magic coefficient. The proof establishes the proposition.",
+      "definitions": "The left side is the indexed magic coefficient multiplied by the factorial of the dimension. The right side is the matching decoration coefficient.",
+      "dependencies": "Problem Six dot Four supplies the scaling and index range. The third branch of the fixed theorem proves the identity through the coefficient-to-fiber lemma.",
+      "hypotheses": "The two polynomials must satisfy the counting condition, the normalized degree bound and equality to the magic expansion.",
+      "nonvacuity": "The existence conjunct supplies a pair for the universal clause. The all-zero demand realizes mark sum zero in every dimension.",
+      "quantifiers": "The identity holds for every graph, every valid normalized expansion and every natural index, including the full range requested by the author.",
+      "scope_and_credit": "Thawinrak posed the cube extension. Trureturing proves the decorated permutation interpretation and the frozen solution invokes that branch.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "23072504bb7b6ab9026975300284c7b4e63079b52f1a2b2580b26aaaa934b1a6",
+  "repository": "lean4human/L4H-20261212-005708-BE04-CubeAugmentedPolytopesMagicCoefficientInterpretation",
+  "reviewer_operation": "site-review-UUv6_fqXRERUQSL03I_Un_tAWuVysOLXAZDeR4kbJb4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last sentence of Problem Six dot Four on page twenty-five explicitly includes the cube-augmented family. The manuscript preserves its geometric inputs, all factorial-scaled indices and the requested statistic. Nonnegative integral weights give the same family as the source’s unit weight formulation by left vertex cloning. The frozen Lean statement requires an actual dilation-counting polynomial, a normalized magic expansion in the ambient dimension and the full coefficient identity. The block rules in the manuscript follow from the finite sum because every selected principal row has an empty residual neighborhood.",
+  "source_digest": "22a1fcde8f5c52e3675f130870563016fa81787f270d5e6a735982e2f2a1493a",
+  "target_id": "proposition"
+}
