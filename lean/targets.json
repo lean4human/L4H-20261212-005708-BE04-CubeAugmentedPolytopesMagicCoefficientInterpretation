@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-005708-BE04-CubeAugmentedPolytopesMagicCoefficientInterpretation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be any finite bipartite graph with $m$ left vertices and $n$ right vertices, and let $y=(y_1,\\ldots,y_m)\\in\\mathbb{Z}_{\\ge 0}^{m}$. Put $Q=P_G(y)+[0,1]^n$. Its Ehrhart polynomial has the magic expansion\n\n$$\\operatorname{Ehr}(Q,t)=\\sum_{i=0}^{n}c_i\\,t^i(1+t)^{n-i}.$$\n\nGive a direct, natural combinatorial interpretation of $n!c_i$ for every $0\\le i\\le n$, by specifying finite objects from the graph and its weights and a statistic whose value-$i$ fiber has size $n!c_i$.",
+          "title": "Combinatorial interpretation of magic coefficients for sums augmented by a unit cube",
+          "value": "The statistic counts the factorial-scaled coefficients directly from the left neighborhoods and weights of a bipartite graph. A single rule applies across all dimensions and all coefficient indices."
+        },
+        "zh": {
+          "statement": "设 $G$ 是任意有限二部图，有 $m$ 个左顶点和 $n$ 个右顶点。取任意$y=(y_1,\\ldots,y_m)\\in\\mathbb{Z}_{\\ge 0}^{m}$，令 $Q=P_G(y)+[0,1]^n$。其 Ehrhart 多项式的魔法基展开为\n\n$$\\operatorname{Ehr}(Q,t)=\\sum_{i=0}^{n}c_i\\,t^i(1+t)^{n-i}.$$\n\n对所有 $0\\le i\\le n$，给出 $n!c_i$ 的直接、自然的组合解释。请根据图及其权重给出有限组合对象和一个统计量，使统计量取值为 $i$ 的对象恰有 $n!c_i$ 个。",
+          "title": "单位立方体增广和的魔法系数的组合解释",
+          "value": "该统计量根据二部图左顶点的邻域与权重，直接计数经阶乘缩放的魔法系数。统一的规则适用于所有维数和全部系数指标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Warut Thawinrak"
+        ],
+        "locator": "Section Six, Problem Six dot Four, the cube augmentation clause on page twenty-five. 第六节，问题六点四中关于立方体增广的分句，第二十五页。",
+        "path": "README.md",
+        "prior_credit": "Warut Thawinrak posed the cube augmentation question and proved positivity in Corollary One dot Three. His Remark Five dot Three gives a generating polynomial for this family. Trureturing supplies the decorated permutation interpretation and its proof in the cube branch of its registered theorem on Problem Six dot Four. Warut Thawinrak 提出立方体增广子问，并在推论一点三证明正性，在注记五点三给出生成多项式。Trureturing 在其问题六点四的登记定理中给出立方体增广分支的带装饰置换解释及证明。",
+        "revision": "5c39f658c15713fa5e4ecf04bf9043fe0a9515de",
+        "sha256": "22a1fcde8f5c52e3675f130870563016fa81787f270d5e6a735982e2f2a1493a"
+      },
+      "state": "preparing",
+      "target_digest": "cb848668d961a0b0e8f840e75fd179a59fb65dcda5a999954a4b3a5763c4ac59"
+    }
+  }
 }
